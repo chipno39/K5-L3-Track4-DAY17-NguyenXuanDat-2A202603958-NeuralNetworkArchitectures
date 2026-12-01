@@ -77,4 +77,8 @@ Huấn luyện `TinyUNet` (349,633 tham số) trên CPU trong 3 epoch với `n_t
 | 20 | 1.97 s | 98.4 ms | `samples_20.png` | Nhanh gấp **~9.0×** so với 200 bước; chất lượng nét và độ sạch nền gần tương đương 200 bước. |
 | 5 | 0.41 s | 81.6 ms | `samples_5.png` | Nhanh gấp **~43.2×**, nhưng bước nhảy khử nhiễu quá lớn khiến ảnh bị nhòe viền và còn nhiễu xám quanh nét chữ. |
 
+| 200 lần gọi mạng (17.72 s) | 20 lần gọi mạng (1.97 s) | 5 lần gọi mạng (0.41 s) |
+|---|---|---|
+| ![200 steps](samples_200.png) | ![20 steps](samples_20.png) | ![5 steps](samples_5.png) |
+
 Kết quả xác nhận thời gian lấy mẫu diffusion tỉ lệ tuyến tính với số lần gọi mạng (`ms_per_call` gần như hằng số ~82–98 ms/lần gọi), và việc dùng DDIM 20 bước mang lại điểm cân bằng tốt nhất giữa tốc độ và chất lượng ảnh.
