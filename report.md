@@ -69,16 +69,16 @@ Trên tập test qua 3 seed, `cnn w8-flatten-aug2` giữ vững `test_acc` (**98
 
 ## 5. Phần Bonus · Bước 4 Diffusion (`TinyUNet`, `ddim_eta1`)
 
-Huấn luyện `TinyUNet` (349,633 tham số) trên CPU trong 3 epoch với `n_train = 20,000` (`train_s = 230.7 s`, loss giảm từ `0.2101` xuống `0.0445`), sinh 64 ảnh cùng seed với 200, 20 và 5 lần gọi mạng (`diffusion.csv`):
+Huấn luyện `TinyUNet` (349,633 tham số) trên CPU trong 3 epoch với toàn bộ `n_train = 55,000` (`train_s = 679.0 s`, loss giảm từ `0.1323` → `0.0422` → `0.0364`), sinh 64 ảnh cùng seed với 200, 20 và 5 lần gọi mạng (`diffusion.csv`):
 
 | Số lần gọi mạng (`network_calls`) | Thời gian sinh 64 ảnh (`seconds_for_64`) | Thời gian / 1 lần gọi (`ms_per_call`) | Ảnh mẫu | Nhận xét chất lượng |
 |---:|---:|---:|---|---|
-| 200 | 17.72 s | 88.6 ms | `samples_200.png` | Nét chữ sắc nét, nền đen sạch, hình dáng nét liền mạch nhất. |
-| 20 | 1.97 s | 98.4 ms | `samples_20.png` | Nhanh gấp **~9.0×** so với 200 bước; chất lượng nét và độ sạch nền gần tương đương 200 bước. |
-| 5 | 0.41 s | 81.6 ms | `samples_5.png` | Nhanh gấp **~43.2×**, nhưng bước nhảy khử nhiễu quá lớn khiến ảnh bị nhòe viền và còn nhiễu xám quanh nét chữ. |
+| 200 | 19.95 s | 99.7 ms | `samples_200.png` | Nét chữ sắc nét nhất, nền đen sạch, nhiều chữ số (0, 1, 2, 3, 4, 6, 7, 9) hiện rõ ràng và liền mạch. |
+| 20 | 1.94 s | 96.9 ms | `samples_20.png` | Nhanh gấp **~10.3×** so với 200 bước; chất lượng nét và độ sạch nền gần tương đương 200 bước. |
+| 5 | 0.48 s | 96.8 ms | `samples_5.png` | Nhanh gấp **~41.6×**, nhưng bước nhảy khử nhiễu quá lớn khiến viền nét bị nhòe mờ và còn nhiễu xám quanh chữ. |
 
-| 200 lần gọi mạng (17.72 s) | 20 lần gọi mạng (1.97 s) | 5 lần gọi mạng (0.41 s) |
+| 200 lần gọi mạng (19.95 s) | 20 lần gọi mạng (1.94 s) | 5 lần gọi mạng (0.48 s) |
 |---|---|---|
 | ![200 steps](samples_200.png) | ![20 steps](samples_20.png) | ![5 steps](samples_5.png) |
 
-Kết quả xác nhận thời gian lấy mẫu diffusion tỉ lệ tuyến tính với số lần gọi mạng (`ms_per_call` gần như hằng số ~82–98 ms/lần gọi), và việc dùng DDIM 20 bước mang lại điểm cân bằng tốt nhất giữa tốc độ và chất lượng ảnh.
+Kết quả xác nhận thời gian lấy mẫu diffusion tỉ lệ tuyến tính gần như tuyệt đối với số lần gọi mạng (`ms_per_call` ổn định quanh `96.8–99.7 ms/lần gọi`), và việc dùng DDIM 20 bước mang lại điểm cân bằng tốt nhất giữa tốc độ và chất lượng ảnh.
